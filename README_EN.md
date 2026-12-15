@@ -7,6 +7,8 @@ Applications use the standard ESP-IDF `esp_wifi`, `esp_netif` and NimBLE APIs, t
 
 This repository contains module and board documentation, a setup guide, and examples for each peripheral. Each example's README explains how to use that peripheral.
 
+<p align="center"><img src="hardware/ESP32-P4_DevKit_v1.1.png" width="520" alt="ESP32-P4 DevKit v1.1 board carrying the ESPP4-A module"></p>
+
 ## Where to Buy
 
 - International: [Doiting store](https://www.doiting.com/product/esp32-p4-development-board-with-espp4-a-module-dual-core-risc-v-dual-band-wi-fi-6-bluetooth-5-4-mipi/)
@@ -31,6 +33,11 @@ Compared with the common ESP32-P4 + ESP32-C5 / C6 ([ESP-Hosted](https://github.c
 - **One firmware**: the wireless firmware is stored in the ESP32-P4 flash and loaded by the driver in `esp_wifi_init()`. Nothing to flash on the wireless chip separately, and it is updated together with your application by OTA.
 - **Higher throughput** (5 GHz, SDIO 4-bit 40 MHz, Mbit/s):
 
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/images/wifi-throughput-dark.svg">
+  <img src="docs/images/wifi-throughput-light.svg" width="720" alt="Wi-Fi throughput at 5 GHz in Mbit/s: TCP TX ESPP4-A 42.7 vs ESP32-P4 + ESP32-C5 23; TCP RX 40.1 vs 32; UDP TX 76.0 vs 67; UDP RX 85.4 vs 68">
+</picture>
+
 | Direction            |        ESPP4-A | ESP32-P4 + ESP32-C5 |
 | -------------------- | -------------: | ------------------: |
 | TCP TX (board → PC) | **42.7** |                  23 |
@@ -39,6 +46,16 @@ Compared with the common ESP32-P4 + ESP32-C5 / C6 ([ESP-Hosted](https://github.c
 | UDP RX (PC → board) | **85.4** |                  68 |
 
 ESPP4-A numbers were measured with the `wifi_cmd` example and iperf 2, with the PC wired to the router. ESP32-P4 + ESP32-C5 numbers are Espressif's published [ESP-Hosted results](https://github.com/espressif/esp-hosted-mcu/blob/main/docs/design/performance.md). The two were measured with different routers and RF environments, so compare them as orders of magnitude.
+
+## Run PXA on the board
+
+The dev board runs [PXA](https://github.com/SmartArduino/pxa-system/blob/main/README.en.md): a desktop, an on-device app store and apps that install independently of the firmware.
+
+<p align="center"><img src="https://raw.githubusercontent.com/SmartArduino/pxa-workspace/master/docs/images/pxa-store-install-espp4-a.gif" width="240" alt="ESPP4-A dev board: opening the Store from the desktop, installing the Weather app and confirming its network permission"></p>
+
+- **Flash from the browser**: connect the board over USB and open [pxa.doit.am/flash](https://pxa.doit.am/flash) (page in Chinese); ESPP4-A is in the device list.
+- **Firmware and board guide**: [latest pxa-workspace release](https://github.com/SmartArduino/pxa-workspace/releases/latest) · [espp4-a board guide](https://github.com/SmartArduino/pxa-workspace/blob/master/firmware/boards/espp4-a/README.md) (Chinese)
+- **Apps and games**: sources in [pxa-apps](https://github.com/SmartArduino/pxa-apps/blob/main/README.en.md), online store at [app.doit.am](https://app.doit.am)
 
 ## Documentation (Chinese)
 

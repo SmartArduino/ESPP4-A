@@ -7,6 +7,8 @@ ESPP4-A 是基于乐鑫 **ESP32-P4** 的模组。ESP32-P4 本身没有无线功�
 
 本仓库包含模组和开发板资料、开发环境搭建教程，以及各外设的例程。每个例程的 README 就是该外设的使用说明。
 
+<p align="center"><img src="hardware/ESP32-P4_DevKit_v1.1.png" width="520" alt="ESP32-P4 DevKit v1.1 开发板，搭载 ESPP4-A 模组"></p>
+
 ## 购买
 
 - 国内：[淘宝](https://item.taobao.com/item.htm?id=1095988190697)
@@ -22,6 +24,31 @@ idf.py -p /dev/ttyUSB0 flash monitor
 ```
 
 启动后在 `wifi>` 提示符下输入 `sta "WiFi名称" "密码"`，串口输出 `got ip:` 即表示模组和 WiFi 工作正常。第一次使用 ESP-IDF 请先看 [开发环境搭建](docs/03_开发环境搭建.md)。
+
+## 方案优势
+
+ESP32-P4 常见的联网方案是外挂一颗 ESP32-C5 / C6，通过 [ESP-Hosted](https://github.com/espressif/esp-hosted-mcu) 提供 WiFi / BLE。与之相比：
+
+- **单模组**：P4 与无线芯片在模组内部通过 SDIO 连接，PCB 上不需要第二颗芯片，也不需要布 SDIO、复位、唤醒等走线。
+- **一份固件**：无线固件存放在 P4 的 Flash 中，`esp_wifi_init()` 时由驱动加载；不需要单独烧录，OTA 时随应用一起更新。
+- **吞吐更高**（5 GHz，SDIO 4 线 40 MHz，单位 Mbit/s）：
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/images/wifi-throughput-dark.svg">
+  <img src="docs/images/wifi-throughput-light.svg" width="720" alt="5 GHz WiFi 吞吐对比（Mbit/s）：TCP 上行 ESPP4-A 42.7 / P4+C5 23；TCP 下行 40.1 / 32；UDP 上行 76.0 / 67；UDP 下行 85.4 / 68">
+</picture>
+
+ESPP4-A 数据为 `wifi_cmd` 例程 + iperf 2 实测，PC 有线连接路由器；ESP32-P4 + ESP32-C5 数据取自乐鑫 ESP-Hosted 官方公布的[性能数据](https://github.com/espressif/esp-hosted-mcu/blob/main/docs/design/performance.md)。两组数据的路由器和信道环境不同，适合比较量级。完整表格见 [01_模组介绍](docs/01_模组介绍.md)。
+
+## 运行 PXA 应用系统
+
+这块开发板可以运行 [PXA](https://github.com/SmartArduino/pxa-system)：带桌面、应用商城和可独立安装的应用。
+
+<p align="center"><img src="https://raw.githubusercontent.com/SmartArduino/pxa-workspace/master/docs/images/pxa-store-install-espp4-a.gif" width="240" alt="ESPP4-A 开发板真机：从桌面打开商城，安装天气应用，首次联网时确认权限"></p>
+
+- **网页烧录**：USB 连接电脑后打开 [pxa.doit.am/flash](https://pxa.doit.am/flash)，设备列表里有 ESPP4-A。
+- **固件与板级说明**：[pxa-workspace 最新发行版](https://github.com/SmartArduino/pxa-workspace/releases/latest) · [espp4-a 板级说明](https://github.com/SmartArduino/pxa-workspace/blob/master/firmware/boards/espp4-a/README.md)
+- **应用与游戏**：源码在 [pxa-apps](https://github.com/SmartArduino/pxa-apps)，在线商城 [app.doit.am](https://app.doit.am)
 
 ## 文档
 
