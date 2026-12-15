@@ -48,6 +48,24 @@ The first `wifi_cmd` build downloads the `espressif/iperf` dependency. Use iperf
 
 ## Add to Your Project
 
+### Option 1: install from the ESP Component Registry (recommended)
+
+The component is published on the [ESP Component Registry](https://components.espressif.com/components/smartarduino/p4_wireless). In your project directory, run:
+
+```sh
+idf.py add-dependency "smartarduino/p4_wireless^1.0.0"
+```
+
+The component is downloaded on the next build; then continue from step 2 below. You can also create a project straight from the example:
+
+```sh
+idf.py create-project-from-example "smartarduino/p4_wireless:wifi_cmd"
+```
+
+### Option 2: copy the component directory
+
+Follow the steps below to place the component in your project.
+
 ### 1. Copy the component
 
 Put the whole `p4_wireless` directory under your project's `components/`, keeping its layout:

@@ -48,6 +48,24 @@ sta "你的WiFi名称" "密码"
 
 ## 接入自己的工程
 
+### 方式一：从乐鑫组件库安装（推荐）
+
+组件已发布到 [ESP Component Registry](https://components.espressif.com/components/smartarduino/p4_wireless)。在工程目录下执行：
+
+```sh
+idf.py add-dependency "smartarduino/p4_wireless^1.0.0"
+```
+
+下次编译时会自动下载组件，然后按下面第 2 步起完成配置。也可以直接从例程创建工程：
+
+```sh
+idf.py create-project-from-example "smartarduino/p4_wireless:wifi_cmd"
+```
+
+### 方式二：复制组件目录
+
+按下面的步骤把组件放进工程。
+
 ### 1. 复制组件
 
 将整个 `p4_wireless` 目录放入工程的 `components/` 下，保留目录结构：
