@@ -1,2 +1,5 @@
 dependencies:
   espressif/iperf: "^1.0.3"
+  smartarduino/p4_wireless:
+    version: "*"
+    override_path: "../../../"

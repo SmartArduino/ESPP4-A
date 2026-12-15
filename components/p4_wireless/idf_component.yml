@@ -1,0 +1,18 @@
+version: "1.0.0"
+description: Wi-Fi (2.4 / 5 GHz) and BLE driver for the ESPP4-A module (ESP32-P4), used through the standard esp_wifi, esp_netif and NimBLE APIs
+url: https://github.com/SmartArduino/ESPP4-A/tree/main/components/p4_wireless
+repository: https://github.com/SmartArduino/ESPP4-A.git
+documentation: https://github.com/SmartArduino/ESPP4-A/blob/main/components/p4_wireless/README_EN.md
+issues: https://github.com/SmartArduino/ESPP4-A/issues
+tags:
+  - wifi
+  - ble
+  - esp32p4
+  - espp4-a
+targets:
+  - esp32p4
+dependencies:
+  idf: ">=5.5,<7.0"
+files:
+  exclude:
+    - "examples/blufi/**/*"
