@@ -7,6 +7,11 @@ Applications use the standard ESP-IDF `esp_wifi`, `esp_netif` and NimBLE APIs, t
 
 This repository contains module and board documentation, a setup guide, and examples for each peripheral. Each example's README explains how to use that peripheral.
 
+## Where to Buy
+
+- International: [Doiting store](https://www.doiting.com/product/esp32-p4-development-board-with-espp4-a-module-dual-core-risc-v-dual-band-wi-fi-6-bluetooth-5-4-mipi/)
+- Mainland China: [Taobao](https://item.taobao.com/item.htm?id=1095988190697)
+
 ## Quick Start
 
 ```sh

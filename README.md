@@ -7,6 +7,11 @@ ESPP4-A 是基于乐鑫 **ESP32-P4** 的模组。ESP32-P4 本身没有无线功�
 
 本仓库包含模组和开发板资料、开发环境搭建教程，以及各外设的例程。每个例程的 README 就是该外设的使用说明。
 
+## 购买
+
+- 国内：[淘宝](https://item.taobao.com/item.htm?id=1095988190697)
+- 海外：[Doiting 商城](https://www.doiting.com/product/esp32-p4-development-board-with-espp4-a-module-dual-core-risc-v-dual-band-wi-fi-6-bluetooth-5-4-mipi/)
+
 ## 快速开始
 
 ```sh
