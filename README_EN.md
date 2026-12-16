@@ -57,6 +57,21 @@ The dev board runs [PXA](https://github.com/SmartArduino/pxa-system/blob/main/RE
 - **Firmware and board guide**: [latest pxa-workspace release](https://github.com/SmartArduino/pxa-workspace/releases/latest) · [espp4-a board guide](https://github.com/SmartArduino/pxa-workspace/blob/master/firmware/boards/espp4-a/README.md) (Chinese)
 - **Apps and games**: sources in [pxa-apps](https://github.com/SmartArduino/pxa-apps/blob/main/README.en.md), online store at [app.doit.am](https://app.doit.am)
 
+## Open-source projects for this board
+
+Complete projects you can build and flash, or use as a starting point for your own product.
+
+| Project | What it does | Hardware used |
+| --- | --- | --- |
+| [xiaozhi-esp32-p4-a](https://github.com/SmartArduino/xiaozhi-esp32-p4-a) | Port of the XiaoZhi AI voice assistant: conversation on the large screen, photo recognition | Screen, audio, camera, Wi-Fi |
+| [esp32-p4-home-hub](https://github.com/SmartArduino/esp32-p4-home-hub) | Smart-home hub: built-in MQTT broker, Home Assistant MQTT discovery, automations, no Raspberry Pi | Screen, Wi-Fi |
+| [esp32-p4-ha-panel](https://github.com/SmartArduino/esp32-p4-ha-panel) | Home Assistant touch panel, with the camera streamed to Home Assistant as MJPEG | Screen, camera, Wi-Fi |
+| [esp32-p4-airscope](https://github.com/SmartArduino/esp32-p4-airscope) | Dual-band Wi-Fi analyzer and BLE scanner: 2.4 GHz and 5 GHz channel occupancy on one screen | Screen, Wi-Fi, BLE |
+
+home-hub, ha-panel and airscope are first versions: they build cleanly and on-board testing is in progress. Each README states its current status at the top.
+
+To see what others build on the ESP32-P4: [awesome-esp32-p4](https://github.com/SmartArduino/awesome-esp32-p4) lists 130+ open-source projects.
+
 ## Documentation (Chinese)
 
 | Document                                  | Contents                                                      |

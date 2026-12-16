@@ -50,6 +50,21 @@ ESPP4-A 数据为 `wifi_cmd` 例程 + iperf 2 实测，PC 有线连接路由器�
 - **固件与板级说明**：[pxa-workspace 最新发行版](https://github.com/SmartArduino/pxa-workspace/releases/latest) · [espp4-a 板级说明](https://github.com/SmartArduino/pxa-workspace/blob/master/firmware/boards/espp4-a/README.md)
 - **应用与游戏**：源码在 [pxa-apps](https://github.com/SmartArduino/pxa-apps)，在线商城 [app.doit.am](https://app.doit.am)
 
+## 基于这块板子的开源项目
+
+可以直接编译烧录的完整项目，也可以当作自己产品的起点。
+
+| 项目 | 做什么 | 用到的硬件 |
+| --- | --- | --- |
+| [xiaozhi-esp32-p4-a](https://github.com/SmartArduino/xiaozhi-esp32-p4-a) | 小智 AI 语音助手移植：大屏对话、拍照识别 | 屏幕、音频、摄像头、Wi-Fi |
+| [esp32-p4-home-hub](https://github.com/SmartArduino/esp32-p4-home-hub) | 智能家居中枢：内置 MQTT 服务器，兼容 Home Assistant 自动发现，带自动化，不需要树莓派 | 屏幕、Wi-Fi |
+| [esp32-p4-ha-panel](https://github.com/SmartArduino/esp32-p4-ha-panel) | Home Assistant 触摸中控屏，摄像头以 MJPEG 推流到 Home Assistant | 屏幕、摄像头、Wi-Fi |
+| [esp32-p4-airscope](https://github.com/SmartArduino/esp32-p4-airscope) | 双频 Wi-Fi 分析仪 + BLE 扫描：2.4 GHz 和 5 GHz 信道占用一屏看清 | 屏幕、Wi-Fi、BLE |
+
+home-hub、ha-panel 和 airscope 是首个版本，已编译通过，上板测试进行中，各仓库 README 顶部有当前状态。
+
+想看 ESP32-P4 上别人都在做什么：[awesome-esp32-p4](https://github.com/SmartArduino/awesome-esp32-p4) 收录了 130 多个开源项目。
+
 ## 文档
 
 | 文档 | 内容 |
