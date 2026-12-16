@@ -63,6 +63,8 @@ ESPP4-A 数据为 `wifi_cmd` 例程 + iperf 2 实测，PC 有线连接路由器�
 
 home-hub、ha-panel 和 airscope 是首个版本，已编译通过，上板测试进行中，各仓库 README 顶部有当前状态。
 
+另一个 ESP32-P4 项目:[esp32-p4-wifi-csi](https://github.com/SmartArduino/esp32-p4-wifi-csi) 用 5 GHz Wi-Fi CSI 做无摄像头的人体活动识别(行走、坐姿、跌倒),推理在 ESP32-P4 上本地运行。它目前基于乐鑫 ESP32-P4 Function EV Board,不是本开发板。
+
 想看 ESP32-P4 上别人都在做什么：[awesome-esp32-p4](https://github.com/SmartArduino/awesome-esp32-p4) 收录了 130 多个开源项目。
 
 ## 文档

@@ -70,6 +70,8 @@ Complete projects you can build and flash, or use as a starting point for your o
 
 home-hub, ha-panel and airscope are first versions: they build cleanly and on-board testing is in progress. Each README states its current status at the top.
 
+Another ESP32-P4 project: [esp32-p4-wifi-csi](https://github.com/SmartArduino/esp32-p4-wifi-csi) recognizes human activity (walking, sitting, falling) from 5 GHz Wi-Fi CSI without a camera, with inference running on the ESP32-P4. It is currently built for the Espressif ESP32-P4 Function EV Board, not this board.
+
 To see what others build on the ESP32-P4: [awesome-esp32-p4](https://github.com/SmartArduino/awesome-esp32-p4) lists 130+ open-source projects.
 
 ## Documentation (Chinese)
