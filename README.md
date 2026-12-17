@@ -42,7 +42,7 @@ ESPP4-A 数据为 `wifi_cmd` 例程 + iperf 2 实测，PC 有线连接路由器�
 
 ## 运行 PXA 应用系统
 
-这块开发板可以运行 [PXA](https://github.com/SmartArduino/pxa-system)：带桌面、应用商城和可独立安装的应用。
+这块开发板可以运行 [PXA](https://github.com/SmartArduino/pxa-workspace)：带桌面、应用商城和可独立安装的应用。
 
 <p align="center"><img src="https://raw.githubusercontent.com/SmartArduino/pxa-workspace/master/docs/images/pxa-store-install-espp4-a.gif" width="240" alt="ESPP4-A 开发板真机：从桌面打开商城，安装天气应用，首次联网时确认权限"></p>
 

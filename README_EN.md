@@ -49,7 +49,7 @@ ESPP4-A numbers were measured with the `wifi_cmd` example and iperf 2, with the 
 
 ## Run PXA on the board
 
-The dev board runs [PXA](https://github.com/SmartArduino/pxa-system/blob/main/README.en.md): a desktop, an on-device app store and apps that install independently of the firmware.
+The dev board runs [PXA](https://github.com/SmartArduino/pxa-workspace/blob/master/README.en.md): a desktop, an on-device app store and apps that install independently of the firmware.
 
 <p align="center"><img src="https://raw.githubusercontent.com/SmartArduino/pxa-workspace/master/docs/images/pxa-store-install-espp4-a.gif" width="240" alt="ESPP4-A dev board: opening the Store from the desktop, installing the Weather app and confirming its network permission"></p>
 
