@@ -58,7 +58,7 @@ ESPP4-A 数据为 `wifi_cmd` 例程 + iperf 2 实测，PC 有线连接路由器�
 | --- | --- | --- |
 | [xiaozhi-esp32-p4-a](https://github.com/SmartArduino/xiaozhi-esp32-p4-a) | 小智 AI 语音助手移植：大屏对话、拍照识别 | 屏幕、音频、摄像头、Wi-Fi |
 | [esp32-p4-mijia-panel](https://github.com/SmartArduino/esp32-p4-mijia-panel) | 米家中控屏：米家 App 扫码登录，在屏幕上控制灯、插座、空调和场景，不需要电脑（非官方） | 屏幕、Wi-Fi |
-| [esp32-p4-music-player](https://github.com/SmartArduino/esp32-p4-music-player) | 触摸屏音乐播放器：播放 TF 卡里的 MP3 和 WAV，带封面和滚动歌词，中文不乱码 | 屏幕、音频、TF 卡 |
+| [esp32-p4-music-player](https://github.com/SmartArduino/esp32-p4-music-player) | 触摸屏音乐终端：TF 卡本地播放（封面、滚动歌词）、网络电台、AirPlay 音箱，以及 Spotify 和 iPhone 的遥控屏 | 屏幕、音频、TF 卡、双频 Wi-Fi、BLE |
 | [esp32-p4-home-hub](https://github.com/SmartArduino/esp32-p4-home-hub) | 智能家居中枢：内置 MQTT 服务器，兼容 Home Assistant 自动发现，带自动化，不需要树莓派 | 屏幕、Wi-Fi |
 | [esp32-p4-ha-panel](https://github.com/SmartArduino/esp32-p4-ha-panel) | Home Assistant 触摸中控屏，摄像头以 MJPEG 推流到 Home Assistant | 屏幕、摄像头、Wi-Fi |
 | [esp32-p4-airscope](https://github.com/SmartArduino/esp32-p4-airscope) | 双频 Wi-Fi 分析仪 + BLE 扫描：2.4 GHz 和 5 GHz 信道占用一屏看清 | 屏幕、Wi-Fi、BLE |

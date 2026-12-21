@@ -65,7 +65,7 @@ Complete projects you can build and flash, or use as a starting point for your o
 | --- | --- | --- |
 | [xiaozhi-esp32-p4-a](https://github.com/SmartArduino/xiaozhi-esp32-p4-a) | Port of the XiaoZhi AI voice assistant: conversation on the large screen, photo recognition | Screen, audio, camera, Wi-Fi |
 | [esp32-p4-mijia-panel](https://github.com/SmartArduino/esp32-p4-mijia-panel) | Mi Home (Mijia) touch panel: QR login with the Mi Home app, then control lights, plugs, air conditioners and scenes; no PC needed (unofficial) | Screen, Wi-Fi |
-| [esp32-p4-music-player](https://github.com/SmartArduino/esp32-p4-music-player) | Touch-screen music player: MP3 and WAV from a TF card with album art and synced lyrics, CJK text support | Screen, audio, TF card |
+| [esp32-p4-music-player](https://github.com/SmartArduino/esp32-p4-music-player) | Touch-screen music terminal: TF card playback with album art and synced lyrics, internet radio, AirPlay speaker, and a remote screen for Spotify and the iPhone | Screen, audio, TF card, dual-band Wi-Fi, BLE |
 | [esp32-p4-home-hub](https://github.com/SmartArduino/esp32-p4-home-hub) | Smart-home hub: built-in MQTT broker, Home Assistant MQTT discovery, automations, no Raspberry Pi | Screen, Wi-Fi |
 | [esp32-p4-ha-panel](https://github.com/SmartArduino/esp32-p4-ha-panel) | Home Assistant touch panel, with the camera streamed to Home Assistant as MJPEG | Screen, camera, Wi-Fi |
 | [esp32-p4-airscope](https://github.com/SmartArduino/esp32-p4-airscope) | Dual-band Wi-Fi analyzer and BLE scanner: 2.4 GHz and 5 GHz channel occupancy on one screen | Screen, Wi-Fi, BLE |
