@@ -14,7 +14,7 @@ The component ships as a prebuilt static library plus a few ESP-IDF adaptation s
 | Target | `esp32p4` |
 | ESP-IDF | `5.5 <= version < 7.0` |
 | Verified versions | `5.5.3`, `6.0.1`, `6.2.0` |
-| Wi-Fi mode | STA or SoftAP, `WIFI_MODE_APSTA` is not supported |
+| Wi-Fi mode | STA, SoftAP, STA + SoftAP (`WIFI_MODE_APSTA`) |
 | BLE host | ESP-IDF NimBLE, Bluedroid is not supported |
 
 Other ESP-IDF versions in the supported range produce a CMake warning and need your own verification. The component is bound to the ESPP4-A module; on other modules initialization may return `ESP_FAIL`.
@@ -53,7 +53,7 @@ The first `wifi_cmd` build downloads the `espressif/iperf` dependency. Use iperf
 The component is published on the [ESP Component Registry](https://components.espressif.com/components/smartarduino/p4_wireless). In your project directory, run:
 
 ```sh
-idf.py add-dependency "smartarduino/p4_wireless^1.0.0"
+idf.py add-dependency "smartarduino/p4_wireless^1.1.0"
 ```
 
 The component is downloaded on the next build; then continue from step 2 below. You can also create a project straight from the example:
@@ -114,6 +114,8 @@ CONFIG_SPIRAM_USE_CAPS_ALLOC=y
 
 `FREERTOS_HZ` and `LWIP_IPV6` must match the prebuilt library, otherwise CMake stops the build. ESP32-P4 PSRAM uses Hex mode, and PSRAM must be enabled because the SDIO clock depends on the MSPI clock domain.
 
+The L2 cache line can be 64 or 128 bytes. Use a 128KB or 256KB L2 cache: 512KB leaves too little internal RAM and Wi-Fi cannot connect.
+
 ESP-IDF 6 also needs newlib:
 
 ```ini
@@ -151,7 +153,7 @@ STA setup order (full code in [wifi_cmd main.c](examples/wifi_cmd/main/main.c), 
 
 A successful `esp_wifi_connect()` only means the request was accepted. The result and IP address are reported by events, and reconnecting is up to the application.
 
-For SoftAP, create `esp_netif_create_default_wifi_ap()`, select `WIFI_MODE_AP`, set the SSID, password and channel in `wifi_config_t.ap`, then call `esp_wifi_start()`. To switch between STA and SoftAP after starting, call `esp_wifi_stop()` first.
+For SoftAP, create `esp_netif_create_default_wifi_ap()`, select `WIFI_MODE_AP`, set the SSID, password and channel in `wifi_config_t.ap`, then call `esp_wifi_start()`. To join a router and run a SoftAP at the same time, select `WIFI_MODE_APSTA` and create both network interfaces; `esp_wifi_connect()` can then be called at any time while the SoftAP is on. To change the mode after starting, call `esp_wifi_stop()` first. The only exception is `WIFI_MODE_APSTA` to `WIFI_MODE_STA`, which turns off the SoftAP and keeps the router connection.
 
 ## BLE / BluFi
 
@@ -178,9 +180,11 @@ When porting an existing ESP-IDF application, check these differences:
 
 | Feature | Current behavior |
 | --- | --- |
-| STA + SoftAP concurrency | `WIFI_MODE_APSTA` returns `ESP_ERR_NOT_SUPPORTED` |
+| STA + SoftAP | Both sides share one channel, so the SoftAP follows the router's channel and devices that cannot follow must reconnect. Once the STA joins a 5 GHz router, 2.4 GHz-only devices cannot find the SoftAP. The router's channel is scanned before connecting (about 5 seconds); set `wifi_config_t.sta.channel` to skip the scan, a wrong value makes the connection fail |
+| Scan | About 5 seconds for all channels; custom scan times and aborting are not supported, and only the SSID filter works |
+| Connection failure reason | A wrong password usually reports `WIFI_REASON_4WAY_HANDSHAKE_TIMEOUT`; a router not found in STA + SoftAP mode reports `WIFI_REASON_NO_AP_FOUND`; anything else reports `WIFI_REASON_ASSOC_FAIL` |
 | Wi-Fi config persistence | Config is kept in RAM only; `WIFI_STORAGE_FLASH` is treated as RAM, so the application must set it again after reboot |
-| STA / AP MAC | Both modes share one MAC, which can only be changed before `esp_wifi_start()` |
+| MAC address | STA uses the factory MAC, SoftAP is that plus one and Bluetooth plus two; STA and SoftAP can be changed separately, before `esp_wifi_start()` |
 | `esp_wifi_set_channel()` | Returns `ESP_ERR_NOT_SUPPORTED`; the STA channel follows the AP, the SoftAP channel is set in `wifi_config_t.ap.channel` |
 | Country code, max TX power | Return `ESP_ERR_NOT_SUPPORTED` |
 | STA / AP station AID, deauth by AID | Return `ESP_ERR_NOT_SUPPORTED` |
@@ -222,6 +226,7 @@ Do not reuse these GPIOs or SDMMC Slot 1 in your application. Use Slot 0 for an 
 | `warning: unknown kconfig symbol` | The option does not exist in this ESP-IDF or target; check against this page. ESP32-P4 PSRAM mode is `CONFIG_SPIRAM_MODE_HEX` |
 | `app partition is too small` | Check the binary size and enlarge the app partition |
 | `esp_wifi_init()` returns `ESP_FAIL` | Keep the full boot log; check that it is an ESPP4-A module, that power is stable, and that the SDIO / reset pins are not used elsewhere |
+| `fhost_wpa_task` triggers `task_wdt` while connecting, then the connection fails | Internal RAM is short and the task stack ended up in slow RTC RAM; reduce the L2 cache size or the internal RAM your application uses |
 | NimBLE prints `HCI open failed` | Make sure `esp_wifi_init()` returned successfully before calling `nimble_port_init()` |
 | An API returns `ESP_ERR_NOT_SUPPORTED` | Check the feature list above; not every on-chip Wi-Fi feature is available |
 | SSID / password lost after reboot | Save them in NVS in your application and call `esp_wifi_set_config()` again at startup |

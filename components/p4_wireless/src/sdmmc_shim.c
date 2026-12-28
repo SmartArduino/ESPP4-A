@@ -17,6 +17,9 @@ static sdmmc_delay_phase_t phase_to_enum(int phase)
     return map[phase];
 }
 
+/* Buffers may be in PSRAM, where DMA needs L2 cache line alignment */
+const size_t p4w_dma_align = CONFIG_CACHE_L2_CACHE_LINE_SIZE;
+
 size_t p4w_sdmmc_card_size(void)
 {
     return sizeof(sdmmc_card_t);

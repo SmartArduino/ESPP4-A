@@ -1,5 +1,5 @@
 # p4_wireless (prebuilt). Do not modify, see README.md for usage.
-set(_srcs "src/sdmmc_shim.c")
+set(_srcs "src/sdmmc_shim.c" "src/aic_random.c")
 if(CONFIG_BT_NIMBLE_ENABLED AND CONFIG_BT_CONTROLLER_DISABLED)
     list(APPEND _srcs "src/nimble_shim.c")
 endif()
@@ -9,15 +9,14 @@ if(IDF_VERSION_MAJOR EQUAL 5 OR (IDF_VERSION_MAJOR EQUAL 6 AND IDF_VERSION_MINOR
     list(APPEND _inc "include_compat")
 endif()
 
+set(_deps freertos sdmmc esp_driver_sdmmc esp_driver_gpio heap esp_hw_support esp_security
+          esp_timer hal log esp_netif esp_event esp_wifi)
+
 idf_component_register(
     SRCS ${_srcs}
     INCLUDE_DIRS ${_inc}
     PRIV_INCLUDE_DIRS "src"
-    REQUIRES
-        esp_event esp_netif esp_wifi
-        freertos sdmmc esp_driver_sdmmc esp_driver_gpio heap lwip esp_pm driver
-        esp_hw_support esp_security hal log
-        bt
+    REQUIRES ${_deps} bootloader_support mbedtls bt
 )
 
 if(CONFIG_BT_NIMBLE_ENABLED AND CONFIG_BT_CONTROLLER_DISABLED)
@@ -25,14 +24,8 @@ if(CONFIG_BT_NIMBLE_ENABLED AND CONFIG_BT_CONTROLLER_DISABLED)
 endif()
 
 add_prebuilt_library(p4_wireless_prebuilt "${CMAKE_CURRENT_LIST_DIR}/lib/libp4_wireless.a"
-    PRIV_REQUIRES freertos sdmmc esp_driver_sdmmc esp_driver_gpio heap lwip
-                  esp_pm driver esp_hw_support esp_security hal esp_netif esp_event esp_wifi
-                  ${COMPONENT_NAME})
+    PRIV_REQUIRES ${_deps} ${COMPONENT_NAME})
 target_link_libraries(${COMPONENT_LIB} PUBLIC p4_wireless_prebuilt)
-target_link_libraries(${COMPONENT_LIB} INTERFACE
-    -Wl,--undefined=p4_wireless_nvram_info
-    -Wl,--undefined=p4_wireless_userconfig_info
-    -Wl,--undefined=p4_wireless_chip_desc_lookup)
 
 idf_component_get_property(_wifi_lib esp_wifi COMPONENT_LIB)
 target_link_libraries(${_wifi_lib} PUBLIC ${COMPONENT_LIB})

@@ -13,6 +13,8 @@ typedef struct {
     int max_freq_khz;
 } p4w_sdmmc_card_info_t;
 
+extern const size_t p4w_dma_align;
+
 size_t p4w_sdmmc_card_size(void);
 
 esp_err_t p4w_sdmmc_slot_init(int clk, int cmd, int d0, int d1, int d2, int d3);

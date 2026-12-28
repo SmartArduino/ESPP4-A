@@ -14,7 +14,7 @@
 | 编译目标 | `esp32p4` |
 | ESP-IDF | `5.5 <= 版本 < 7.0` |
 | 已验证版本 | `5.5.3`、`6.0.1`、`6.2.0` |
-| Wi-Fi 模式 | STA 或 SoftAP，不支持 `WIFI_MODE_APSTA` |
+| Wi-Fi 模式 | STA、SoftAP、STA + SoftAP 共存（`WIFI_MODE_APSTA`） |
 | BLE host | ESP-IDF 自带的 NimBLE，不支持 Bluedroid |
 
 版本范围内的其他 ESP-IDF 版本会收到 CMake 警告，需要自行验证。组件与配套模组绑定，非配套模组初始化可能返回 `ESP_FAIL`。
@@ -53,7 +53,7 @@ sta "你的WiFi名称" "密码"
 组件已发布到 [ESP Component Registry](https://components.espressif.com/components/smartarduino/p4_wireless)。在工程目录下执行：
 
 ```sh
-idf.py add-dependency "smartarduino/p4_wireless^1.0.0"
+idf.py add-dependency "smartarduino/p4_wireless^1.1.0"
 ```
 
 下次编译时会自动下载组件，然后按下面第 2 步起完成配置。也可以直接从例程创建工程：
@@ -114,6 +114,8 @@ CONFIG_SPIRAM_USE_CAPS_ALLOC=y
 
 `FREERTOS_HZ` 和 `LWIP_IPV6` 必须与预编译库一致，否则 CMake 会终止构建。ESP32-P4 的 PSRAM 使用 Hex 模式；SDIO 时钟依赖的 MSPI 时钟域需要启用 PSRAM。
 
+L2 cache line 可用 64 或 128 字节。L2 cache 请用 128KB 或 256KB，设为 512KB 时剩余的内部 RAM 不足，Wi-Fi 无法连接。
+
 ESP-IDF 6 还需要选择 newlib：
 
 ```ini
@@ -151,7 +153,7 @@ STA 接入顺序如下，完整代码见 [wifi_cmd 的 main.c](examples/wifi_cmd
 
 `esp_wifi_connect()` 返回成功表示连接请求已提交。连接结果和 IP 地址通过事件通知；断线重连由应用处理。
 
-使用 SoftAP 时，创建 `esp_netif_create_default_wifi_ap()`，选择 `WIFI_MODE_AP`，通过 `wifi_config_t.ap` 设置 SSID、密码和信道，然后调用 `esp_wifi_start()`。已启动后切换 STA / SoftAP，须先调用 `esp_wifi_stop()`。
+使用 SoftAP 时，创建 `esp_netif_create_default_wifi_ap()`，选择 `WIFI_MODE_AP`，通过 `wifi_config_t.ap` 设置 SSID、密码和信道，然后调用 `esp_wifi_start()`。同时连路由器和开热点时选择 `WIFI_MODE_APSTA`，两个网络接口都要创建，热点开着时可以随时调用 `esp_wifi_connect()`。已启动后切换模式，须先调用 `esp_wifi_stop()`；唯一的例外是从 `WIFI_MODE_APSTA` 切到 `WIFI_MODE_STA`，它只关热点，路由器连接不断。
 
 ## 使用 BLE / BluFi
 
@@ -178,9 +180,11 @@ Wi-Fi 应用包含 `esp_wifi.h`，使用标准 `esp_wifi_*` API。当前可用�
 
 | 功能 | 当前行为 |
 | --- | --- |
-| STA + SoftAP 并发 | `WIFI_MODE_APSTA` 返回 `ESP_ERR_NOT_SUPPORTED` |
+| STA + SoftAP 共存 | 两边必须同信道，热点会跟随路由器换信道，跟不上的设备需要重连；连上 5 GHz 路由器后，只支持 2.4 GHz 的设备找不到热点。连接前先扫描路由器的信道（约 5 秒），填写 `wifi_config_t.sta.channel` 可以省掉，填错会连接失败 |
+| 扫描 | 全信道约 5 秒，不支持自定义扫描时间和中止；只有 SSID 过滤生效 |
+| 连接失败原因 | 密码错误一般报 `WIFI_REASON_4WAY_HANDSHAKE_TIMEOUT`；共存模式下找不到路由器报 `WIFI_REASON_NO_AP_FOUND`；其余报 `WIFI_REASON_ASSOC_FAIL` |
 | Wi-Fi 配置持久化 | 配置只保存在 RAM；`WIFI_STORAGE_FLASH` 也按 RAM 处理，重启后需由应用重新设置 |
-| STA / AP 的 MAC | 两种模式共用同一个 MAC，修改须在 `esp_wifi_start()` 前完成 |
+| MAC 地址 | STA 用芯片出厂 MAC，SoftAP 为其加一，蓝牙为其加二；STA 和 SoftAP 可分别修改，须在 `esp_wifi_start()` 前完成 |
 | `esp_wifi_set_channel()` | 返回 `ESP_ERR_NOT_SUPPORTED`；STA 信道由路由器决定，SoftAP 信道通过 `wifi_config_t.ap.channel` 设置 |
 | 国家码、最大发射功率读写 | 返回 `ESP_ERR_NOT_SUPPORTED` |
 | STA / AP 客户端 AID、按 AID 踢除客户端 | 返回 `ESP_ERR_NOT_SUPPORTED` |
@@ -222,6 +226,7 @@ PHY 速率用于观察无线链路状态，实际 TCP / UDP 吞吐需单独测�
 | `warning: unknown kconfig symbol` | 配置项不属于当前 ESP-IDF 或编译目标，按本页配置检查；ESP32-P4 的 PSRAM 模式使用 `CONFIG_SPIRAM_MODE_HEX` |
 | 应用分区过小，出现 `app partition is too small` | 检查生成的固件大小，增大应用分区后重新构建 |
 | `esp_wifi_init()` 返回 `ESP_FAIL` | 保留完整启动日志，检查是否为配套模组、供电是否稳定，以及 SDIO / 复位脚是否被占用 |
+| 连接时 `fhost_wpa_task` 触发 `task_wdt`，随后连接失败 | 内部 RAM 不足，任务栈被分到慢速的 RTC RAM；减小 L2 cache，或减少应用占用的内部 RAM |
 | NimBLE 输出 `HCI open failed` | 确认 `esp_wifi_init()` 已成功返回，并在其后调用 `nimble_port_init()` |
 | API 返回 `ESP_ERR_NOT_SUPPORTED` | 核对上面的功能范围，避免直接沿用片上 Wi-Fi 的全部功能假设 |
 | 重启后没有保存 SSID / 密码 | 由应用使用 NVS 等方式保存，启动后重新调用 `esp_wifi_set_config()` |

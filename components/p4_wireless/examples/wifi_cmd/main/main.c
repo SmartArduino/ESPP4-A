@@ -149,11 +149,23 @@ static int cmd_scan(int argc, char **argv)
         return 1;
     }
 
-    printf("%-34s %-18s %4s %5s\n", "SSID", "BSSID", "CH", "RSSI");
+    static const char *const auth_names[WIFI_AUTH_MAX] = {
+        [WIFI_AUTH_OPEN] = "OPEN",
+        [WIFI_AUTH_WEP] = "WEP",
+        [WIFI_AUTH_WPA_PSK] = "WPA",
+        [WIFI_AUTH_WPA2_PSK] = "WPA2",
+        [WIFI_AUTH_WPA2_WPA3_PSK] = "WPA2/WPA3",
+        [WIFI_AUTH_WPA3_PSK] = "WPA3",
+        [WIFI_AUTH_WPA2_ENTERPRISE] = "Enterprise",
+        [WIFI_AUTH_OWE] = "OWE",
+    };
+    printf("%-34s %-18s %4s %5s %s\n", "SSID", "BSSID", "CH", "RSSI", "AUTH");
     for (uint16_t i = 0; i < num; i++) {
-        printf("%-34s " MACSTR " %4d %5d\n",
+        unsigned auth = records[i].authmode;
+        printf("%-34s " MACSTR " %4d %5d %s\n",
                (const char *)records[i].ssid, MAC2STR(records[i].bssid),
-               records[i].primary, records[i].rssi);
+               records[i].primary, records[i].rssi,
+               auth < WIFI_AUTH_MAX && auth_names[auth] ? auth_names[auth] : "UNKNOWN");
     }
     free(records);
     return 0;
@@ -260,7 +272,10 @@ static int cmd_info(int argc, char **argv)
            mode == WIFI_MODE_AP  ? "AP"  : "NULL");
 
     if (esp_wifi_get_mac(WIFI_IF_STA, mac) == ESP_OK) {
-        printf("MAC       : " MACSTR "\n", MAC2STR(mac));
+        printf("STA MAC   : " MACSTR "\n", MAC2STR(mac));
+    }
+    if (esp_wifi_get_mac(WIFI_IF_AP, mac) == ESP_OK) {
+        printf("AP MAC    : " MACSTR "\n", MAC2STR(mac));
     }
 
     if (mode == WIFI_MODE_STA) {
