@@ -63,8 +63,11 @@ ESPP4-A 数据为 `wifi_cmd` 例程 + iperf 2 实测，PC 有线连接路由器�
 | [esp32-p4-home-hub](https://github.com/SmartArduino/esp32-p4-home-hub) | 智能家居中枢：内置 MQTT 服务器，兼容 Home Assistant 自动发现，带自动化，不需要树莓派 | 屏幕、Wi-Fi |
 | [esp32-p4-ha-panel](https://github.com/SmartArduino/esp32-p4-ha-panel) | Home Assistant 触摸中控屏，摄像头以 MJPEG 推流到 Home Assistant | 屏幕、摄像头、Wi-Fi |
 | [esp32-p4-airscope](https://github.com/SmartArduino/esp32-p4-airscope) | 双频 Wi-Fi 分析仪 + BLE 扫描：2.4 GHz 和 5 GHz 信道占用一屏看清 | 屏幕、Wi-Fi、BLE |
+| [tessera-deck（P4-A 移植）](https://github.com/SmartArduino/tessera-deck/tree/espp4-a) | 电脑的触摸快捷键面板：一键执行快捷键和程序，显示电脑状态、调音量，还能在屏幕上批准 Claude Code 的操作请求；USB 连接，配套 Windows / Linux 电脑端程序 | 屏幕、USB 串口 |
 
 live-voice、music-player、mijia-panel、home-hub、ha-panel 和 airscope 是首个版本，已编译通过，上板测试进行中，各仓库 README 顶部有当前状态。
+
+tessera-deck 移植自 [catorendal-a11y/tessera-deck](https://github.com/catorendal-a11y/tessera-deck)（MIT），代码在 `espp4-a` 分支，已编译通过，还没有上板测试。编译和接线见 [P4-A 说明](https://github.com/SmartArduino/tessera-deck/blob/espp4-a/docs/ESPP4-A.md)（英文），并已向原项目提交[合并请求](https://github.com/catorendal-a11y/tessera-deck/pull/87)。
 
 另一个 ESP32-P4 项目:[esp32-p4-wifi-csi](https://github.com/SmartArduino/esp32-p4-wifi-csi) 用 5 GHz Wi-Fi CSI 做无摄像头的人体活动识别(行走、坐姿、跌倒),推理在 ESP32-P4 上本地运行。它目前基于乐鑫 ESP32-P4 Function EV Board,不是本开发板。
 
