@@ -58,6 +58,7 @@ ESPP4-A 数据为 `wifi_cmd` 例程 + iperf 2 实测，PC 有线连接路由器�
 | --- | --- | --- |
 | [xiaozhi-esp32-p4-a](https://github.com/SmartArduino/xiaozhi-esp32-p4-a) | 小智 AI 语音助手移植：大屏对话、拍照识别 | 屏幕、音频、摄像头、Wi-Fi |
 | [esp32-p4-live-voice](https://github.com/SmartArduino/esp32-p4-live-voice) | 用 OpenAI Live API 实时语音和画面对话，可以随时打断；Wi-Fi 和 API Key 在[网页](https://dohome.doit.am/p4live/)上用蓝牙配置（非官方） | 屏幕、音频、摄像头、双频 Wi-Fi、BLE |
+| [esp32-p4-ai-quota](https://github.com/SmartArduino/esp32-p4-ai-quota) | AI 额度看板，通过电脑助手查看 Codex、Claude Code 剩余额度和 Gemini API 请求量估算。固件已编译通过，尚未上板验证。[下载固件与助手](https://github.com/SmartArduino/esp32-p4-ai-quota/releases/tag/v1.0.0) | 屏幕、Wi-Fi |
 | [esp32-p4-mijia-panel](https://github.com/SmartArduino/esp32-p4-mijia-panel) | 米家中控屏：米家 App 扫码登录，在屏幕上控制灯、插座、空调和场景，不需要电脑（非官方） | 屏幕、Wi-Fi |
 | [esp32-p4-music-player](https://github.com/SmartArduino/esp32-p4-music-player) | 触摸屏音乐终端：TF 卡本地播放（封面、滚动歌词）、网络电台、AirPlay 音箱，以及 Spotify 和 iPhone 的遥控屏 | 屏幕、音频、TF 卡、双频 Wi-Fi、BLE |
 | [esp32-p4-home-hub](https://github.com/SmartArduino/esp32-p4-home-hub) | 智能家居中枢：内置 MQTT 服务器，兼容 Home Assistant 自动发现，带自动化，不需要树莓派 | 屏幕、Wi-Fi |
