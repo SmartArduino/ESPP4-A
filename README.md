@@ -62,6 +62,7 @@ ESPP4-A 数据为 `wifi_cmd` 例程 + iperf 2 实测，PC 有线连接路由器�
 | [esp32-p4-mijia-panel](https://github.com/SmartArduino/esp32-p4-mijia-panel) | 米家中控屏：米家 App 扫码登录，在屏幕上控制灯、插座、空调和场景，不需要电脑（非官方） | 屏幕、Wi-Fi |
 | [esp32-p4-bambu-panel](https://github.com/SmartArduino/esp32-p4-bambu-panel) | 拓竹无线屏，支持多机监控、AMS、拓竹云授权控制、私有 VPN 外网上传打印及 X2D 连续视频预览。控制权限取决于打印机固件。非官方测试版，尚未上板。[下载固件](https://github.com/SmartArduino/esp32-p4-bambu-panel/releases/tag/v0.3.0) | 5 英寸触摸屏、双频 Wi-Fi |
 | [esp32-p4-music-player](https://github.com/SmartArduino/esp32-p4-music-player) | 触摸屏音乐终端：TF 卡本地播放（封面、滚动歌词）、网络电台、AirPlay 音箱，以及 Spotify 和 iPhone 的遥控屏 | 屏幕、音频、TF 卡、双频 Wi-Fi、BLE |
+| [esp32-p4-cast](https://github.com/SmartArduino/esp32-p4-cast) | 无线投屏接收器：安卓手机镜像（配合第三方 App PureCast Sender）、浏览器共享电脑屏幕、手机照片、AirPlay 和 DLNA 音乐。固件已编译通过，尚未上板验证。[下载固件](https://github.com/SmartArduino/esp32-p4-cast/releases/tag/v0.1.0) | 屏幕、音频、双频 Wi-Fi |
 | [esp32-p4-home-hub](https://github.com/SmartArduino/esp32-p4-home-hub) | 智能家居中枢：内置 MQTT 服务器，兼容 Home Assistant 自动发现，带自动化，不需要树莓派 | 屏幕、Wi-Fi |
 | [esp32-p4-ha-panel](https://github.com/SmartArduino/esp32-p4-ha-panel) | Home Assistant 触摸中控屏，摄像头以 MJPEG 推流到 Home Assistant | 屏幕、摄像头、Wi-Fi |
 | [esp32-p4-airscope](https://github.com/SmartArduino/esp32-p4-airscope) | 双频 Wi-Fi 分析仪 + BLE 扫描：2.4 GHz 和 5 GHz 信道占用一屏看清 | 屏幕、Wi-Fi、BLE |
