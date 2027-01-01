@@ -9,6 +9,8 @@ ESPP4-A 是基于乐鑫 **ESP32-P4** 的模组。ESP32-P4 本身没有无线功�
 
 <p align="center"><img src="hardware/ESP32-P4_DevKit_v1.1.png" width="520" alt="ESP32-P4 DevKit v1.1 开发板，搭载 ESPP4-A 模组"></p>
 
+**资料站 [p4a.doit.am](https://p4a.doit.am)**：网页烧录、接线图和上手教程、引脚表、原理图和 PCB 源文件、3D 打印外壳。
+
 ## 购买
 
 - 国内：[淘宝](https://item.taobao.com/item.htm?id=1095988190697)
@@ -52,7 +54,7 @@ ESPP4-A 数据为 `wifi_cmd` 例程 + iperf 2 实测，PC 有线连接路由器�
 
 ## 基于这块板子的开源项目
 
-可以直接编译烧录的完整项目，也可以当作自己产品的起点。
+可以直接编译烧录的完整项目，也可以当作自己产品的起点。各项目的截图和用法见 [p4a.doit.am/apps](https://p4a.doit.am/apps/)，其中 7 个可以[在浏览器里烧录](https://p4a.doit.am/flash/)（测试版，还没有用真实开发板验证过）。
 
 | 项目 | 做什么 | 用到的硬件 |
 | --- | --- | --- |

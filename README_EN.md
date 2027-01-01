@@ -9,6 +9,8 @@ This repository contains module and board documentation, a setup guide, and exam
 
 <p align="center"><img src="hardware/ESP32-P4_DevKit_v1.1.png" width="520" alt="ESP32-P4 DevKit v1.1 board carrying the ESPP4-A module"></p>
 
+**Resource site: [p4a.doit.am](https://p4a.doit.am/en/)**. Browser flashing, wiring and tutorials, pin table, schematic and PCB sources, and a 3D-printed case.
+
 ## Where to Buy
 
 - International: [Doiting store](https://www.doiting.com/product/esp32-p4-development-board-with-espp4-a-module-dual-core-risc-v-dual-band-wi-fi-6-bluetooth-5-4-mipi/)
@@ -59,7 +61,7 @@ The dev board runs [PXA](https://github.com/SmartArduino/pxa-workspace/blob/mast
 
 ## Open-source projects for this board
 
-Complete projects you can build and flash, or use as a starting point for your own product.
+Complete projects you can build and flash, or use as a starting point for your own product. Screenshots and first steps are on [p4a.doit.am/en/apps](https://p4a.doit.am/en/apps/). Seven of them can be [flashed from the browser](https://p4a.doit.am/en/flash/) (beta, not yet verified with a real board).
 
 | Project | What it does | Hardware used |
 | --- | --- | --- |
