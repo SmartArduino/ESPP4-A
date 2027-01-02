@@ -16,12 +16,9 @@ Version 2.0, except where a file states otherwise.
 2. Restrictions
    You may not:
    a) use the Software on any other hardware;
-   b) decompile, disassemble, reverse engineer, or attempt to extract the
-      source code or firmware of the Software, except to the extent that
-      applicable law expressly permits it;
-   c) modify the prebuilt library or remove or bypass its module
+   b) modify the prebuilt library or remove or bypass its module
       authorization;
-   d) sell or license the Software as a standalone product.
+   c) sell or license the Software as a standalone product.
 
 3. Ownership
    The Software is licensed, not sold. SmartArduino and its licensors
@@ -56,10 +53,8 @@ p4_wireless 许可协议
 2. 限制
    您不得：
    a) 在其他硬件上使用本软件；
-   b) 对本软件进行反编译、反汇编、逆向工程，或试图提取其源代码或固件，
-      适用法律明确允许的情况除外；
-   c) 修改预编译库，或移除、绕过其模组授权校验；
-   d) 将本软件作为独立产品出售或授权。
+   b) 修改预编译库，或移除、绕过其模组授权校验；
+   c) 将本软件作为独立产品出售或授权。
 
 3. 所有权
    本软件是授权使用而非出售。SmartArduino 及其授权方保留本协议未明确授予的
