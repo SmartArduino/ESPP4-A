@@ -7,7 +7,7 @@ ESPP4-A 是基于乐鑫 **ESP32-P4** 的模组。ESP32-P4 本身没有无线功�
 
 本仓库包含模组和开发板资料、开发环境搭建教程，以及各外设的例程。每个例程的 README 就是该外设的使用说明。
 
-<p align="center"><img src="hardware/ESP32-P4_DevKit_v1.1.png" width="520" alt="ESP32-P4 DevKit v1.1 开发板，搭载 ESPP4-A 模组"></p>
+<p align="center"><img src="docs/images/devkit-zh.jpg" width="640" alt="ESP32-P4 DevKit 整套硬件：搭载 ESPP4-A 模组的开发板、5 寸触摸屏、400 万像素摄像头、喇叭接口和麦克风"></p>
 
 **资料站 [p4a.doit.am](https://p4a.doit.am)**：网页烧录、接线图和上手教程、引脚表、原理图和 PCB 源文件、3D 打印外壳。
 
@@ -15,6 +15,15 @@ ESPP4-A 是基于乐鑫 **ESP32-P4** 的模组。ESP32-P4 本身没有无线功�
 
 - 国内：[淘宝](https://item.taobao.com/item.htm?id=1095988190697)
 - 海外：[Doiting 商城](https://www.doiting.com/product/esp32-p4-development-board-with-espp4-a-module-dual-core-risc-v-dual-band-wi-fi-6-bluetooth-5-4-mipi/)
+
+## 硬件一览
+
+5 寸触摸屏（480 × 854）、400 万像素摄像头、喇叭接口（板载功放）、板载麦克风、TF 卡座、两个 Type-C 和 2 × 25 排针孔，接在一块 45 × 75 mm 的板子上，
+对应的驱动和例程都在本仓库。
+
+<p align="center"><img src="docs/images/interfaces-zh.jpg" width="640" alt="开发板接口图：TF 卡座、摄像头接口、USB-OTG、UART、屏幕接口、EN / BOOT 按键、天线座、ESPP4-A 模组、排针孔、喇叭座、板载麦克风"></p>
+
+GPIO 分配和尺寸见 [开发板介绍](docs/02_开发板介绍.md)，模组引脚和封装见 [模组介绍](docs/01_模组介绍.md)。
 
 ## 快速开始
 
@@ -54,7 +63,7 @@ ESPP4-A 数据为 `wifi_cmd` 例程 + iperf 2 实测，PC 有线连接路由器�
 
 ## 基于这块板子的开源项目
 
-可以直接编译烧录的完整项目，也可以当作自己产品的起点。各项目的截图和用法见 [p4a.doit.am/apps](https://p4a.doit.am/apps/)，其中 7 个可以[在浏览器里烧录](https://p4a.doit.am/flash/)（测试版，还没有用真实开发板验证过）。
+可以直接编译烧录的完整项目，也可以当作自己产品的起点。各项目的截图和用法见 [p4a.doit.am/apps](https://p4a.doit.am/apps/)，其中 11 个可以[在浏览器里烧录](https://p4a.doit.am/flash/)（测试版，还没有用真实开发板验证过）。
 
 | 项目 | 做什么 | 用到的硬件 |
 | --- | --- | --- |
@@ -69,12 +78,19 @@ ESPP4-A 数据为 `wifi_cmd` 例程 + iperf 2 实测，PC 有线连接路由器�
 | [esp32-p4-home-hub](https://github.com/SmartArduino/esp32-p4-home-hub) | 智能家居中枢：内置 MQTT 服务器，兼容 Home Assistant 自动发现，带自动化，不需要树莓派 | 屏幕、Wi-Fi |
 | [esp32-p4-ha-panel](https://github.com/SmartArduino/esp32-p4-ha-panel) | Home Assistant 触摸中控屏，摄像头以 MJPEG 推流到 Home Assistant | 屏幕、摄像头、Wi-Fi |
 | [esp32-p4-airscope](https://github.com/SmartArduino/esp32-p4-airscope) | 双频 Wi-Fi 分析仪 + BLE 扫描：2.4 GHz 和 5 GHz 信道占用一屏看清 | 屏幕、Wi-Fi、BLE |
+| [esp32-p4-airscope-pro](https://github.com/SmartArduino/esp32-p4-airscope-pro) | Wi-Fi 空口分析仪和抓包器：每个信道有多忙、是谁在占用，还能把数据帧录到 TF 卡，用 Wireshark 打开 | 屏幕、双频 Wi-Fi、TF 卡 |
 | [tessera-deck（P4-A 移植）](https://github.com/SmartArduino/tessera-deck/tree/espp4-a) | 电脑的触摸快捷键面板：一键执行快捷键和程序，显示电脑状态、调音量，还能在屏幕上批准 Claude Code 的操作请求；USB 连接，配套 Windows / Linux 电脑端程序 | 屏幕、USB 串口 |
+| [esp32-usb-to-airprint（P4-A 移植）](https://github.com/SmartArduino/esp32-usb-to-airprint/tree/espp4-a) | 让 USB 打印机支持无线打印：iPhone、安卓手机和电脑直接选中就能打，佳能一体机还能扫描；屏幕用中文或英文显示打印机和任务状态。只支持项目列表里的型号。[下载固件](https://github.com/SmartArduino/esp32-usb-to-airprint/releases/tag/espp4a-v0.2.0) | 屏幕、USB-OTG、TF 卡、双频 Wi-Fi |
+| [esp32flight（P4-A 移植）](https://github.com/SmartArduino/esp32flight/tree/espp4-a) | 桌面航班雷达：附近飞机的航线、机型、高度和速度，地图、统计和复古雷达视图。免费数据源只限个人非商业使用，中国大陆覆盖较少。[下载固件](https://github.com/SmartArduino/esp32flight/releases/tag/espp4a-v0.4.10) | 屏幕、双频 Wi-Fi |
+| [draftling（P4-A 移植）](https://github.com/SmartArduino/draftling/tree/espp4-a) | 专心写作机：接 USB 或蓝牙 BLE 键盘写 Markdown，支持拼音输入，文件存在 TF 卡，可以用浏览器管理或 Git 同步。[下载固件](https://github.com/SmartArduino/draftling/releases/tag/espp4a-v1.0.38) | 屏幕、TF 卡、USB-OTG、BLE |
+| [tiny386（P4-A 移植）](https://github.com/SmartArduino/tiny386/tree/espp4-a/esp/espp4a) | 一台 386 电脑：画面和键盘都在触摸屏上，自带 FreeDOS，不用插卡；可以联网，也可以从 TF 卡启动自己的系统。[下载固件](https://github.com/SmartArduino/tiny386/releases/tag/espp4a-v0.1.0) | 屏幕、音频、TF 卡、Wi-Fi |
 | [esp32p4（社区项目）](https://github.com/CodeWenjiu/esp32p4) | 不用 ESP-IDF 的裸机 Rust 固件（esp-hal、Embassy、Slint 界面）：系统概览、8 步 × 4 轨触摸视觉音序器、Wi-Fi 扫描和联网，附带显示、数学性能等示例。需要芯片版本 v3.0 以上，在 Linux + Nix 环境编译 | 屏幕、2.4 GHz Wi-Fi |
 
 live-voice、music-player、mijia-panel、home-hub、ha-panel 和 airscope 是首个版本，已编译通过，上板测试进行中，各仓库 README 顶部有当前状态。
 
 tessera-deck 移植自 [catorendal-a11y/tessera-deck](https://github.com/catorendal-a11y/tessera-deck)（MIT），代码在 `espp4-a` 分支，已编译通过，还没有上板测试。编译和接线见 [P4-A 说明](https://github.com/SmartArduino/tessera-deck/blob/espp4-a/docs/ESPP4-A.md)（英文），并已向原项目提交[合并请求](https://github.com/catorendal-a11y/tessera-deck/pull/87)。
+
+esp32-usb-to-airprint、esp32flight、draftling 和 tiny386 分别移植自 [ngxson/esp32-usb-to-airprint](https://github.com/ngxson/esp32-usb-to-airprint)（MIT）、[theqkash/esp32flight](https://github.com/theqkash/esp32flight)（MIT）、[clackups/draftling](https://github.com/clackups/draftling)（MIT）和 [hchunhui/tiny386](https://github.com/hchunhui/tiny386)（BSD-3-Clause），代码都在各自的 `espp4-a` 分支，有中文说明和可以直接烧录的固件包。这四个项目和 airscope-pro 都已编译通过，还没有上板测试。
 
 esp32p4 由社区开发者 [CodeWenjiu](https://github.com/CodeWenjiu) 开发和维护，README 里有作者在 ESP32-P4 v3.2 芯片上的实测记录。它的仓库根目录目前没有许可证文件，复制或再分发代码前请先联系作者。烧录会替换板上原有固件，首次部署还可能重写引导程序和分区表，请先按它的说明核对芯片版本并备份。
 
