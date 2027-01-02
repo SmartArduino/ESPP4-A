@@ -77,10 +77,13 @@ Complete projects you can build and flash, or use as a starting point for your o
 | [esp32-p4-ha-panel](https://github.com/SmartArduino/esp32-p4-ha-panel) | Home Assistant touch panel, with the camera streamed to Home Assistant as MJPEG | Screen, camera, Wi-Fi |
 | [esp32-p4-airscope](https://github.com/SmartArduino/esp32-p4-airscope) | Dual-band Wi-Fi analyzer and BLE scanner: 2.4 GHz and 5 GHz channel occupancy on one screen | Screen, Wi-Fi, BLE |
 | [tessera-deck (P4-A port)](https://github.com/SmartArduino/tessera-deck/tree/espp4-a) | Touch macro panel for your PC: keys for shortcuts and programs, live PC readings, volume mixer, and answering Claude Code permission requests on the screen; connects over USB to a companion app for Windows and Linux | Screen, USB serial |
+| [esp32p4 (community project)](https://github.com/CodeWenjiu/esp32p4) | Bare-metal Rust firmware without ESP-IDF (esp-hal, Embassy, Slint UI): system overview, an 8-step, 4-track visual touch sequencer, Wi-Fi scan and connect, plus display and math benchmark examples. Needs chip revision v3.0 or later; builds on Linux with Nix. Documentation in Chinese | Screen, 2.4 GHz Wi-Fi |
 
 live-voice, music-player, mijia-panel, home-hub, ha-panel and airscope are first versions: they build cleanly and on-board testing is in progress. Each README states its current status at the top.
 
 tessera-deck is a port of [catorendal-a11y/tessera-deck](https://github.com/catorendal-a11y/tessera-deck) (MIT) on the `espp4-a` branch. It builds cleanly but has not been run on the board yet. See the [P4-A guide](https://github.com/SmartArduino/tessera-deck/blob/espp4-a/docs/ESPP4-A.md) for building and wiring. It has also been [submitted](https://github.com/catorendal-a11y/tessera-deck/pull/87) to the original project.
+
+esp32p4 is developed and maintained by community developer [CodeWenjiu](https://github.com/CodeWenjiu), whose README records results measured on ESP32-P4 revision v3.2. The repository has no license file at its root yet, so ask the author before copying or redistributing the code. Flashing it replaces the firmware on the board, and a first-time install may also rewrite the bootloader and partition table: check the chip revision and back up first, as its guide describes.
 
 Another ESP32-P4 project: [esp32-p4-wifi-csi](https://github.com/SmartArduino/esp32-p4-wifi-csi) recognizes human activity (walking, sitting, falling) from 5 GHz Wi-Fi CSI without a camera, with inference running on the ESP32-P4. It is currently built for the Espressif ESP32-P4 Function EV Board, not this board.
 
